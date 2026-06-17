@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import PlatformBadge from '@/components/PlatformBadge'
 import { inspirationItems } from '@/lib/mock-data'
+import { usePosts } from '@/lib/posts-context'
 import type { Platform } from '@/lib/types'
 
 const platforms: { value: Platform; label: string }[] = [
@@ -35,6 +36,7 @@ const platformLimits: Record<Platform, number> = {
 }
 
 export default function CreatePostPage() {
+  const { addPost } = usePosts()
   const [content, setContent] = useState('')
   const [selectedPlatforms, setSelectedPlatforms] = useState<Platform[]>(['instagram'])
   const [scheduleMode, setScheduleMode] = useState<'now' | 'schedule'>('now')
@@ -61,20 +63,43 @@ export default function CreatePostPage() {
     setShowInspirationPanel(false)
   }
 
+  const makePost = (status: 'draft' | 'scheduled' | 'published') => ({
+    id: `post-${Date.now()}`,
+    content,
+    platforms: selectedPlatforms,
+    status,
+    scheduledAt:
+      status === 'scheduled' && scheduledDate
+        ? `${scheduledDate}T${scheduledTime}:00`
+        : status === 'published'
+        ? new Date().toISOString()
+        : null,
+    mediaUrls: [],
+    tags: content.match(/#\w+/g)?.map((t) => t.slice(1)) ?? [],
+    createdAt: new Date().toISOString(),
+  })
+
   const handleSaveDraft = () => {
+    if (!content) return
+    addPost(makePost('draft'))
     setSubmitted('draft')
-    setTimeout(() => setSubmitted(null), 3000)
+    setTimeout(() => {
+      setSubmitted(null)
+      setContent('')
+      setSelectedPlatforms(['instagram'])
+    }, 2500)
   }
 
   const handleSchedule = () => {
     if (!content || selectedPlatforms.length === 0) return
+    addPost(makePost(scheduleMode === 'now' ? 'published' : 'scheduled'))
     setSubmitted('scheduled')
     setTimeout(() => {
       setSubmitted(null)
       setContent('')
       setSelectedPlatforms(['instagram'])
       setScheduleMode('now')
-    }, 3000)
+    }, 2500)
   }
 
   return (
