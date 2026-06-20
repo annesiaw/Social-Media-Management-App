@@ -51,6 +51,19 @@ export interface PlatformStat {
   reach: number
 }
 
+export type TaskType = 'planning' | 'comment-response' | 'scheduling' | 'meeting' | 'other'
+
+export interface Task {
+  id: string
+  title: string
+  description?: string
+  type: TaskType
+  date: string
+  time?: string
+  completed: boolean
+  createdAt: string
+}
+
 export interface InspirationItem {
   id: string
   title: string

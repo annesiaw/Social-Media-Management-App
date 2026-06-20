@@ -1,4 +1,4 @@
-import type { SocialAccount, Post, WeeklyStat, PlatformStat, InspirationItem } from './types'
+import type { SocialAccount, Post, WeeklyStat, PlatformStat, InspirationItem, Task } from './types'
 
 export const accounts: SocialAccount[] = [
   {
@@ -233,6 +233,66 @@ export const platformStats: PlatformStat[] = [
     engagementRate: 1.9,
     postsThisMonth: 6,
     reach: 18000,
+  },
+]
+
+export const tasks: Task[] = [
+  {
+    id: 'task-1',
+    title: 'Respond to Instagram comments from the weekend',
+    type: 'comment-response',
+    date: '2026-06-17',
+    time: '08:00',
+    completed: false,
+    createdAt: '2026-06-14T09:00:00',
+  },
+  {
+    id: 'task-2',
+    title: 'Plan Q3 campaign content calendar',
+    description: 'Map out themes, formats, and posting cadence for July–September',
+    type: 'planning',
+    date: '2026-06-17',
+    time: '14:00',
+    completed: false,
+    createdAt: '2026-06-14T09:00:00',
+  },
+  {
+    id: 'task-3',
+    title: 'Weekly content calendar review',
+    description: 'Review scheduled posts for next week and make any adjustments',
+    type: 'meeting',
+    date: '2026-06-18',
+    time: '10:00',
+    completed: false,
+    createdAt: '2026-06-14T09:00:00',
+  },
+  {
+    id: 'task-4',
+    title: 'Schedule next week\'s posts',
+    type: 'scheduling',
+    date: '2026-06-19',
+    time: '09:00',
+    completed: false,
+    createdAt: '2026-06-14T09:00:00',
+  },
+  {
+    id: 'task-5',
+    title: 'Engage with trending hashtags on TikTok',
+    description: 'Spend 20 mins liking, commenting, and responding to build community',
+    type: 'comment-response',
+    date: '2026-06-20',
+    time: '12:00',
+    completed: false,
+    createdAt: '2026-06-15T09:00:00',
+  },
+  {
+    id: 'task-6',
+    title: 'Review weekly analytics report',
+    type: 'planning',
+    date: '2026-06-20',
+    time: '15:00',
+    completed: false,
+    createdAt: '2026-06-15T09:00:00',
   },
 ]
 
